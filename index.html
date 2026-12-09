@@ -5,65 +5,354 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Privacy Policy - Namaz Rehberi</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; max-width: 860px; margin: 40px auto; padding: 0 20px; line-height: 1.65; color: #1f2937; }
-    h1,h2 { color: #0f5132; }
+    :root { color-scheme: light; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; max-width: 860px; margin: 40px auto; padding: 0 20px 60px; line-height: 1.65; color: #1f2937; }
+    h1,h2,h3 { color: #0f5132; }
+    h1 { margin-bottom: 4px; }
+    h2 { margin-top: 32px; }
+    h3 { margin-top: 22px; }
     .muted { color: #6b7280; }
     a { color: #0f766e; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+    .lang-picker { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #374151; }
+    select { font: inherit; padding: 7px 10px; border-radius: 10px; border: 1px solid #d1d5db; background: #ffffff; color: #111827; }
+    select:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
+    ul { padding-left: 22px; }
+    li { margin: 5px 0; }
   </style>
 </head>
 <body>
-  <h1>Privacy Policy for Namaz Rehberi</h1>
-  <p class="muted"><strong>Last updated:</strong> 2026-12-08</p>
-  <p>Namaz Rehberi ("the App") is a prayer learning and guidance application. This Privacy Policy explains how the App handles information.</p>
+  <div class="topbar">
+    <span class="muted" id="brand">Namaz Rehberi</span>
+    <label class="lang-picker">
+      <span id="langLabel">Language</span>
+      <select id="lang" aria-label="Language">
+        <option value="tr">Türkçe</option>
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="de">Deutsch</option>
+        <option value="pt">Português</option>
+        <option value="ru">Русский</option>
+      </select>
+    </label>
+  </div>
+  <main id="content"></main>
 
-  <h2>Information We Collect</h2>
-  <h3>Location Data</h3>
-  <p>The App may request access to your device's approximate or precise location <strong>only when you choose to use location-based features</strong> (prayer times and Qibla direction).</p>
-  <ul>
-    <li><strong>Purpose:</strong> Calculate prayer times and determine the Qibla direction for your current location.</li>
-    <li><strong>Processing:</strong> Location coordinates are processed on your device for these calculations.</li>
-    <li><strong>Storage:</strong> The selected location coordinates may be stored locally on your device to remember your preference.</li>
-    <li><strong>Sharing:</strong> The App does <strong>not</strong> sell, rent, or share your location data with third parties.</li>
-  </ul>
-  <p>You can deny location permission and manually select a city instead.</p>
+  <script>
+    const translations = {
+      en: {
+        pageTitle: 'Privacy Policy - Namaz Rehberi',
+        langLabel: 'Language',
+        heading: 'Privacy Policy for Namaz Rehberi',
+        updated: 'Last updated: 2026-12-08',
+        intro: 'Namaz Rehberi ("the App") is a prayer learning and guidance application. This Privacy Policy explains how the App handles information.',
+        collect: 'Information We Collect',
+        location: 'Location Data',
+        locationText: 'The App may request access to your device\'s approximate or precise location <strong>only when you choose to use location-based features</strong> (prayer times and Qibla direction).',
+        purpose: '<strong>Purpose:</strong> Calculate prayer times and determine the Qibla direction for your current location.',
+        processing: '<strong>Processing:</strong> Location coordinates are processed on your device for these calculations.',
+        storage: '<strong>Storage:</strong> The selected location coordinates may be stored locally on your device to remember your preference.',
+        sharing: '<strong>Sharing:</strong> The App does <strong>not</strong> sell, rent, or share your location data with third parties.',
+        deny: 'You can deny location permission and manually select a city instead.',
+        sensors: 'Device Sensors',
+        sensorsText: 'The App uses device sensors (such as magnetometer/compass) to show Qibla direction. Sensor data is processed on-device and is not transmitted to our servers.',
+        local: 'Local App Data',
+        localText: 'The App stores preferences locally on your device (for example: selected city, theme, progress, and settings) using on-device storage. This data remains on your device unless you remove the App or clear its data.',
+        notCollect: 'Information We Do Not Collect',
+        b1: 'No account registration is required.',
+        b2: 'No advertising identifier is collected for ads.',
+        b3: 'No analytics or tracking SDK is used.',
+        b4: 'No personal data is sold or shared for cross-context behavioral advertising.',
+        third: 'Third-Party Services',
+        thirdText: 'The App is built with Expo/React Native. The App does not integrate third-party advertising or analytics services. If you install the App through Apple App Store or Google Play, those platforms may process data under their own privacy policies.',
+        children: 'Children\'s Privacy',
+        childrenText: 'The App includes a child-friendly mode for educational content. The App does not knowingly collect personal information from children.',
+        security: 'Data Security',
+        securityText: 'Because the App primarily stores data locally on your device, you control that data through your device settings.',
+        choices: 'Your Choices',
+        ch1: 'You can grant or revoke location permission in your device settings.',
+        ch2: 'You can delete locally stored app data by uninstalling the App or clearing app storage.',
+        contact: 'Contact',
+        contactText: 'For privacy questions or requests, contact:',
+        developer: 'Developer',
+        email: 'Email',
+        changes: 'Changes to This Policy',
+        changesText: 'We may update this Privacy Policy from time to time. Updates will be posted with a revised "Last updated" date.'
+      },
+      tr: {
+        pageTitle: 'Gizlilik Politikası - Namaz Rehberi',
+        langLabel: 'Dil',
+        heading: 'Namaz Rehberi Gizlilik Politikası',
+        updated: 'Son güncelleme: 2026-12-08',
+        intro: 'Namaz Rehberi ("Uygulama"), namaz öğrenme ve rehberlik uygulamasıdır. Bu Gizlilik Politikası, Uygulamanın bilgileri nasıl işlediğini açıklar.',
+        collect: 'Topladığımız Bilgiler',
+        location: 'Konum Verileri',
+        locationText: 'Uygulama, <strong>yalnızca konum tabanlı özellikleri kullanmayı seçtiğinizde</strong> (namaz vakitleri ve kıble yönü) cihazınızın yaklaşık veya hassas konumuna erişim isteyebilir.',
+        purpose: '<strong>Amaç:</strong> Mevcut konumunuz için namaz vakitlerini hesaplamak ve kıble yönünü belirlemek.',
+        processing: '<strong>İşleme:</strong> Konum koordinatları bu hesaplamalar için cihazınızda işlenir.',
+        storage: '<strong>Saklama:</strong> Seçilen konum koordinatları, tercihinizi hatırlamak için cihazınızda yerel olarak saklanabilir.',
+        sharing: '<strong>Paylaşım:</strong> Uygulama konum verilerinizi üçüncü taraflara <strong>satmaz</strong>, kiralamaz veya paylaşmaz.',
+        deny: 'Konum iznini reddedebilir ve bunun yerine şehri manuel olarak seçebilirsiniz.',
+        sensors: 'Cihaz Sensörleri',
+        sensorsText: 'Uygulama, kıble yönünü göstermek için cihaz sensörlerini (manyetometre/pusula gibi) kullanır. Sensör verileri cihazda işlenir ve sunucularımıza iletilmez.',
+        local: 'Yerel Uygulama Verileri',
+        localText: 'Uygulama, tercihleri (örneğin seçilen şehir, tema, ilerleme ve ayarlar) cihaz üzerindeki depolamada yerel olarak saklar. Bu veriler, Uygulamayı kaldırmadığınız veya verilerini temizlemediğiniz sürece cihazınızda kalır.',
+        notCollect: 'Toplamadığımız Bilgiler',
+        b1: 'Hesap kaydı gerekmez.',
+        b2: 'Reklamlar için reklam tanımlayıcısı toplanmaz.',
+        b3: 'Analiz veya izleme SDK\'sı kullanılmaz.',
+        b4: 'Kişisel veriler, bağlamlar arası davranışsal reklamcılık için satılmaz veya paylaşılmaz.',
+        third: 'Üçüncü Taraf Hizmetleri',
+        thirdText: 'Uygulama Expo/React Native ile geliştirilmiştir. Uygulama, üçüncü taraf reklam veya analiz hizmetleri içermez. Uygulamayı Apple App Store veya Google Play üzerinden yüklerseniz, bu platformlar verileri kendi gizlilik politikaları kapsamında işleyebilir.',
+        children: 'Çocukların Gizliliği',
+        childrenText: 'Uygulama, eğitim içeriği için çocuk dostu bir mod içerir. Uygulama, çocuklardan bilerek kişisel bilgi toplamaz.',
+        security: 'Veri Güvenliği',
+        securityText: 'Uygulama verileri ağırlıklı olarak cihazınızda yerel olarak sakladığından, bu verileri cihaz ayarlarınız üzerinden siz kontrol edersiniz.',
+        choices: 'Seçenekleriniz',
+        ch1: 'Konum iznini cihaz ayarlarınızdan verebilir veya geri alabilirsiniz.',
+        ch2: 'Uygulamayı kaldırarak veya uygulama depolamasını temizleyerek yerel olarak saklanan uygulama verilerini silebilirsiniz.',
+        contact: 'İletişim',
+        contactText: 'Gizlilikle ilgili soru veya talepleriniz için iletişime geçin:',
+        developer: 'Geliştirici',
+        email: 'E-posta',
+        changes: 'Bu Politikadaki Değişiklikler',
+        changesText: 'Bu Gizlilik Politikasını zaman zaman güncelleyebiliriz. Güncellemeler, revize edilmiş "Son güncelleme" tarihiyle birlikte yayınlanır.'
+      },
+      es: {
+        pageTitle: 'Política de privacidad - Namaz Rehberi',
+        langLabel: 'Idioma',
+        heading: 'Política de privacidad de Namaz Rehberi',
+        updated: 'Última actualización: 2026-12-08',
+        intro: 'Namaz Rehberi ("la Aplicación") es una aplicación de aprendizaje y guía para la oración. Esta Política de privacidad explica cómo la Aplicación trata la información.',
+        collect: 'Información que recopilamos',
+        location: 'Datos de ubicación',
+        locationText: 'La Aplicación puede solicitar acceso a la ubicación aproximada o precisa de tu dispositivo <strong>solo cuando eliges usar funciones basadas en la ubicación</strong> (horarios de oración y dirección de la Qibla).',
+        purpose: '<strong>Finalidad:</strong> Calcular los horarios de oración y determinar la dirección de la Qibla para tu ubicación actual.',
+        processing: '<strong>Tratamiento:</strong> Las coordenadas de ubicación se procesan en tu dispositivo para estos cálculos.',
+        storage: '<strong>Almacenamiento:</strong> Las coordenadas de la ubicación seleccionada pueden guardarse localmente en tu dispositivo para recordar tu preferencia.',
+        sharing: '<strong>Compartir:</strong> La Aplicación <strong>no</strong> vende, alquila ni comparte tus datos de ubicación con terceros.',
+        deny: 'Puedes denegar el permiso de ubicación y seleccionar una ciudad manualmente.',
+        sensors: 'Sensores del dispositivo',
+        sensorsText: 'La Aplicación usa sensores del dispositivo (como el magnetómetro/brújula) para mostrar la dirección de la Qibla. Los datos de los sensores se procesan en el dispositivo y no se transmiten a nuestros servidores.',
+        local: 'Datos locales de la aplicación',
+        localText: 'La Aplicación guarda las preferencias localmente en tu dispositivo (por ejemplo: ciudad seleccionada, tema, progreso y ajustes) mediante el almacenamiento del dispositivo. Estos datos permanecen en tu dispositivo a menos que elimines la Aplicación o borres sus datos.',
+        notCollect: 'Información que no recopilamos',
+        b1: 'No se requiere registro de cuenta.',
+        b2: 'No se recopila ningún identificador publicitario para anuncios.',
+        b3: 'No se utiliza ningún SDK de analítica o seguimiento.',
+        b4: 'No se venden ni comparten datos personales para publicidad conductual entre contextos.',
+        third: 'Servicios de terceros',
+        thirdText: 'La Aplicación está desarrollada con Expo/React Native. La Aplicación no integra servicios de publicidad ni analítica de terceros. Si instalas la Aplicación a través de Apple App Store o Google Play, esas plataformas pueden tratar datos según sus propias políticas de privacidad.',
+        children: 'Privacidad de los niños',
+        childrenText: 'La Aplicación incluye un modo adaptado a niños para contenido educativo. La Aplicación no recopila a sabiendas información personal de menores.',
+        security: 'Seguridad de los datos',
+        securityText: 'Como la Aplicación almacena principalmente los datos localmente en tu dispositivo, tú controlas esos datos mediante los ajustes de tu dispositivo.',
+        choices: 'Tus opciones',
+        ch1: 'Puedes conceder o revocar el permiso de ubicación en los ajustes de tu dispositivo.',
+        ch2: 'Puedes eliminar los datos locales de la aplicación desinstalándola o borrando su almacenamiento.',
+        contact: 'Contacto',
+        contactText: 'Para preguntas o solicitudes sobre privacidad, contacta con:',
+        developer: 'Desarrollador',
+        email: 'Correo electrónico',
+        changes: 'Cambios en esta política',
+        changesText: 'Podemos actualizar esta Política de privacidad periódicamente. Las actualizaciones se publicarán con una fecha de "Última actualización" revisada.'
+      },
+      de: {
+        pageTitle: 'Datenschutzerklärung - Namaz Rehberi',
+        langLabel: 'Sprache',
+        heading: 'Datenschutzerklärung für Namaz Rehberi',
+        updated: 'Zuletzt aktualisiert: 2026-12-08',
+        intro: 'Namaz Rehberi ("die App") ist eine Anwendung zum Erlernen des Gebets und zur Gebetsanleitung. Diese Datenschutzerklärung erläutert, wie die App mit Informationen umgeht.',
+        collect: 'Welche Informationen wir erheben',
+        location: 'Standortdaten',
+        locationText: 'Die App kann Zugriff auf den ungefähren oder genauen Standort deines Geräts anfordern, <strong>nur wenn du standortbasierte Funktionen nutzt</strong> (Gebetszeiten und Qibla-Richtung).',
+        purpose: '<strong>Zweck:</strong> Berechnung der Gebetszeiten und Bestimmung der Qibla-Richtung für deinen aktuellen Standort.',
+        processing: '<strong>Verarbeitung:</strong> Standortkoordinaten werden für diese Berechnungen auf deinem Gerät verarbeitet.',
+        storage: '<strong>Speicherung:</strong> Die Koordinaten des ausgewählten Standorts können lokal auf deinem Gerät gespeichert werden, um deine Einstellung zu merken.',
+        sharing: '<strong>Weitergabe:</strong> Die App verkauft, vermietet oder teilt deine Standortdaten <strong>nicht</strong> mit Dritten.',
+        deny: 'Du kannst die Standortberechtigung ablehnen und stattdessen eine Stadt manuell auswählen.',
+        sensors: 'Gerätesensoren',
+        sensorsText: 'Die App verwendet Gerätesensoren (z. B. Magnetometer/Kompass), um die Qibla-Richtung anzuzeigen. Sensordaten werden auf dem Gerät verarbeitet und nicht an unsere Server übertragen.',
+        local: 'Lokale App-Daten',
+        localText: 'Die App speichert Einstellungen lokal auf deinem Gerät (z. B. ausgewählte Stadt, Design, Fortschritt und Einstellungen) im Gerätespeicher. Diese Daten bleiben auf deinem Gerät, sofern du die App nicht entfernst oder ihre Daten löschst.',
+        notCollect: 'Informationen, die wir nicht erheben',
+        b1: 'Es ist keine Kontoregistrierung erforderlich.',
+        b2: 'Es wird keine Werbe-ID für Anzeigen erhoben.',
+        b3: 'Es wird kein Analyse- oder Tracking-SDK verwendet.',
+        b4: 'Es werden keine personenbezogenen Daten für kontextübergreifende verhaltensbasierte Werbung verkauft oder geteilt.',
+        third: 'Dienste Dritter',
+        thirdText: 'Die App wurde mit Expo/React Native entwickelt. Die App integriert keine Werbe- oder Analysedienste Dritter. Wenn du die App über den Apple App Store oder Google Play installierst, können diese Plattformen Daten gemäß ihren eigenen Datenschutzrichtlinien verarbeiten.',
+        children: 'Datenschutz für Kinder',
+        childrenText: 'Die App enthält einen kindgerechten Modus für Bildungsinhalte. Die App erhebt wissentlich keine personenbezogenen Daten von Kindern.',
+        security: 'Datensicherheit',
+        securityText: 'Da die App Daten hauptsächlich lokal auf deinem Gerät speichert, kontrollierst du diese Daten über die Einstellungen deines Geräts.',
+        choices: 'Deine Wahlmöglichkeiten',
+        ch1: 'Du kannst die Standortberechtigung in den Einstellungen deines Geräts erteilen oder widerrufen.',
+        ch2: 'Du kannst lokal gespeicherte App-Daten löschen, indem du die App deinstallierst oder ihren Speicher leerst.',
+        contact: 'Kontakt',
+        contactText: 'Bei Fragen oder Anfragen zum Datenschutz wende dich an:',
+        developer: 'Entwickler',
+        email: 'E-Mail',
+        changes: 'Änderungen dieser Richtlinie',
+        changesText: 'Wir können diese Datenschutzerklärung von Zeit zu Zeit aktualisieren. Aktualisierungen werden mit einem überarbeiteten Datum „Zuletzt aktualisiert“ veröffentlicht.'
+      },
+      pt: {
+        pageTitle: 'Política de Privacidade - Namaz Rehberi',
+        langLabel: 'Idioma',
+        heading: 'Política de Privacidade do Namaz Rehberi',
+        updated: 'Última atualização: 2026-12-08',
+        intro: 'O Namaz Rehberi ("o Aplicativo") é um aplicativo de aprendizagem e orientação para a oração. Esta Política de Privacidade explica como o Aplicativo trata as informações.',
+        collect: 'Informações que coletamos',
+        location: 'Dados de localização',
+        locationText: 'O Aplicativo pode solicitar acesso à localização aproximada ou precisa do seu dispositivo <strong>somente quando você optar por usar recursos baseados em localização</strong> (horários de oração e direção da Qibla).',
+        purpose: '<strong>Finalidade:</strong> Calcular os horários de oração e determinar a direção da Qibla para sua localização atual.',
+        processing: '<strong>Processamento:</strong> As coordenadas de localização são processadas no seu dispositivo para esses cálculos.',
+        storage: '<strong>Armazenamento:</strong> As coordenadas da localização selecionada podem ser armazenadas localmente no seu dispositivo para lembrar sua preferência.',
+        sharing: '<strong>Compartilhamento:</strong> O Aplicativo <strong>não</strong> vende, aluga nem compartilha seus dados de localização com terceiros.',
+        deny: 'Você pode negar a permissão de localização e selecionar uma cidade manualmente.',
+        sensors: 'Sensores do dispositivo',
+        sensorsText: 'O Aplicativo usa sensores do dispositivo (como magnetômetro/bússola) para mostrar a direção da Qibla. Os dados dos sensores são processados no dispositivo e não são transmitidos aos nossos servidores.',
+        local: 'Dados locais do aplicativo',
+        localText: 'O Aplicativo armazena preferências localmente no seu dispositivo (por exemplo: cidade selecionada, tema, progresso e configurações) usando o armazenamento do dispositivo. Esses dados permanecem no seu dispositivo, a menos que você remova o Aplicativo ou apague seus dados.',
+        notCollect: 'Informações que não coletamos',
+        b1: 'Não é necessário registrar uma conta.',
+        b2: 'Nenhum identificador de publicidade é coletado para anúncios.',
+        b3: 'Nenhum SDK de análise ou rastreamento é usado.',
+        b4: 'Nenhum dado pessoal é vendido ou compartilhado para publicidade comportamental entre contextos.',
+        third: 'Serviços de terceiros',
+        thirdText: 'O Aplicativo é desenvolvido com Expo/React Native. O Aplicativo não integra serviços de publicidade ou análise de terceiros. Se você instalar o Aplicativo pela Apple App Store ou Google Play, essas plataformas poderão processar dados de acordo com suas próprias políticas de privacidade.',
+        children: 'Privacidade das crianças',
+        childrenText: 'O Aplicativo inclui um modo adaptado a crianças para conteúdo educacional. O Aplicativo não coleta intencionalmente informações pessoais de crianças.',
+        security: 'Segurança dos dados',
+        securityText: 'Como o Aplicativo armazena os dados principalmente no seu dispositivo, você controla esses dados pelas configurações do dispositivo.',
+        choices: 'Suas opções',
+        ch1: 'Você pode conceder ou revogar a permissão de localização nas configurações do dispositivo.',
+        ch2: 'Você pode excluir os dados locais do aplicativo desinstalando o Aplicativo ou limpando o armazenamento do aplicativo.',
+        contact: 'Contato',
+        contactText: 'Para dúvidas ou solicitações sobre privacidade, entre em contato:',
+        developer: 'Desenvolvedor',
+        email: 'E-mail',
+        changes: 'Alterações nesta política',
+        changesText: 'Podemos atualizar esta Política de Privacidade periodicamente. As atualizações serão publicadas com uma data de "Última atualização" revisada.'
+      },
+      ru: {
+        pageTitle: 'Политика конфиденциальности - Namaz Rehberi',
+        langLabel: 'Язык',
+        heading: 'Политика конфиденциальности Namaz Rehberi',
+        updated: 'Последнее обновление: 2026-12-08',
+        intro: 'Namaz Rehberi («Приложение») — это приложение для изучения и наставления в намазе. Настоящая Политика конфиденциальности объясняет, как Приложение обрабатывает информацию.',
+        collect: 'Какую информацию мы собираем',
+        location: 'Данные о местоположении',
+        locationText: 'Приложение может запрашивать доступ к приблизительному или точному местоположению вашего устройства <strong>только когда вы решите использовать функции на основе местоположения</strong> (время намаза и направление Киблы).',
+        purpose: '<strong>Цель:</strong> расчёт времени намаза и определение направления Киблы для вашего текущего местоположения.',
+        processing: '<strong>Обработка:</strong> координаты местоположения обрабатываются на вашем устройстве для этих расчётов.',
+        storage: '<strong>Хранение:</strong> координаты выбранного местоположения могут храниться локально на вашем устройстве, чтобы запоминать ваш выбор.',
+        sharing: '<strong>Передача:</strong> Приложение <strong>не</strong> продаёт, не сдаёт в аренду и не передаёт данные о вашем местоположении третьим лицам.',
+        deny: 'Вы можете отклонить разрешение на местоположение и выбрать город вручную.',
+        sensors: 'Датчики устройства',
+        sensorsText: 'Приложение использует датчики устройства (например, магнитометр/компас) для отображения направления Киблы. Данные датчиков обрабатываются на устройстве и не передаются на наши серверы.',
+        local: 'Локальные данные приложения',
+        localText: 'Приложение хранит настройки локально на вашем устройстве (например: выбранный город, тема, прогресс и параметры) во внутреннем хранилище. Эти данные остаются на устройстве, пока вы не удалите Приложение или его данные.',
+        notCollect: 'Информация, которую мы не собираем',
+        b1: 'Регистрация аккаунта не требуется.',
+        b2: 'Рекламный идентификатор для показа рекламы не собирается.',
+        b3: 'SDK аналитики или отслеживания не используется.',
+        b4: 'Персональные данные не продаются и не передаются для межконтекстной поведенческой рекламы.',
+        third: 'Сторонние сервисы',
+        thirdText: 'Приложение создано с использованием Expo/React Native. Приложение не интегрирует сторонние рекламные или аналитические сервисы. Если вы устанавливаете Приложение через Apple App Store или Google Play, эти платформы могут обрабатывать данные в соответствии со своими политиками конфиденциальности.',
+        children: 'Конфиденциальность детей',
+        childrenText: 'Приложение включает детский режим для образовательного контента. Приложение сознательно не собирает личную информацию от детей.',
+        security: 'Безопасность данных',
+        securityText: 'Поскольку Приложение в основном хранит данные локально на вашем устройстве, вы управляете этими данными через настройки устройства.',
+        choices: 'Ваши возможности',
+        ch1: 'Вы можете предоставить или отозвать разрешение на местоположение в настройках устройства.',
+        ch2: 'Вы можете удалить локальные данные приложения, удалив Приложение или очистив его хранилище.',
+        contact: 'Контакты',
+        contactText: 'По вопросам конфиденциальности обращайтесь:',
+        developer: 'Разработчик',
+        email: 'Эл. почта',
+        changes: 'Изменения в настоящей политике',
+        changesText: 'Мы можем периодически обновлять настоящую Политику конфиденциальности. Обновления будут публиковаться с пересмотренной датой «Последнее обновление».'
+      }
+    };
 
-  <h3>Device Sensors</h3>
-  <p>The App uses device sensors (such as magnetometer/compass) to show Qibla direction. Sensor data is processed on-device and is not transmitted to our servers.</p>
+    const select = document.getElementById('lang');
+    const content = document.getElementById('content');
 
-  <h3>Local App Data</h3>
-  <p>The App stores preferences locally on your device (for example: selected city, theme, progress, and settings) using on-device storage. This data remains on your device unless you remove the App or clear its data.</p>
+    function render(c) {
+      return [
+        '<h1>' + c.heading + '</h1>',
+        '<p class="muted"><strong>' + c.updated + '</strong></p>',
+        '<p>' + c.intro + '</p>',
+        '<h2>' + c.collect + '</h2>',
+        '<h3>' + c.location + '</h3>',
+        '<p>' + c.locationText + '</p>',
+        '<ul>',
+        '<li>' + c.purpose + '</li>',
+        '<li>' + c.processing + '</li>',
+        '<li>' + c.storage + '</li>',
+        '<li>' + c.sharing + '</li>',
+        '</ul>',
+        '<p>' + c.deny + '</p>',
+        '<h3>' + c.sensors + '</h3>',
+        '<p>' + c.sensorsText + '</p>',
+        '<h3>' + c.local + '</h3>',
+        '<p>' + c.localText + '</p>',
+        '<h2>' + c.notCollect + '</h2>',
+        '<ul>',
+        '<li>' + c.b1 + '</li>',
+        '<li>' + c.b2 + '</li>',
+        '<li>' + c.b3 + '</li>',
+        '<li>' + c.b4 + '</li>',
+        '</ul>',
+        '<h2>' + c.third + '</h2>',
+        '<p>' + c.thirdText + '</p>',
+        '<h2>' + c.children + '</h2>',
+        '<p>' + c.childrenText + '</p>',
+        '<h2>' + c.security + '</h2>',
+        '<p>' + c.securityText + '</p>',
+        '<h2>' + c.choices + '</h2>',
+        '<ul>',
+        '<li>' + c.ch1 + '</li>',
+        '<li>' + c.ch2 + '</li>',
+        '</ul>',
+        '<h2>' + c.contact + '</h2>',
+        '<p>' + c.contactText + '</p>',
+        '<ul>',
+        '<li><strong>' + c.developer + ':</strong> Ugur Inanmaz</li>',
+        '<li><strong>' + c.email + ':</strong> <a href="mailto:enformatiker@gmail.com">enformatiker@gmail.com</a></li>',
+        '</ul>',
+        '<h2>' + c.changes + '</h2>',
+        '<p>' + c.changesText + '</p>'
+      ].join('');
+    }
 
-  <h2>Information We Do Not Collect</h2>
-  <ul>
-    <li>No account registration is required.</li>
-    <li>No advertising identifier is collected for ads.</li>
-    <li>No analytics or tracking SDK is used.</li>
-    <li>No personal data is sold or shared for cross-context behavioral advertising.</li>
-  </ul>
+    function apply(lang) {
+      const c = translations[lang] || translations.en;
+      document.documentElement.lang = translations[lang] ? lang : 'en';
+      document.title = c.pageTitle;
+      document.getElementById('langLabel').textContent = c.langLabel;
+      content.innerHTML = render(c);
+      select.value = translations[lang] ? lang : 'en';
+    }
 
-  <h2>Third-Party Services</h2>
-  <p>The App is built with Expo/React Native. The App does not integrate third-party advertising or analytics services. If you install the App through Apple App Store or Google Play, those platforms may process data under their own privacy policies.</p>
+    function initialLanguage() {
+      const param = new URLSearchParams(window.location.search).get('lang');
+      if (param && translations[param]) return param;
+      const stored = window.localStorage.getItem('namaz-privacy-lang');
+      if (stored && translations[stored]) return stored;
+      const nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+      return translations[nav] ? nav : 'en';
+    }
 
-  <h2>Children's Privacy</h2>
-  <p>The App includes a child-friendly mode for educational content. The App does not knowingly collect personal information from children.</p>
+    select.addEventListener('change', function (event) {
+      const lang = event.target.value;
+      window.localStorage.setItem('namaz-privacy-lang', lang);
+      window.history.replaceState(null, '', '?lang=' + lang);
+      apply(lang);
+    });
 
-  <h2>Data Security</h2>
-  <p>Because the App primarily stores data locally on your device, you control that data through your device settings.</p>
-
-  <h2>Your Choices</h2>
-  <ul>
-    <li>You can grant or revoke location permission in your device settings.</li>
-    <li>You can delete locally stored app data by uninstalling the App or clearing app storage.</li>
-  </ul>
-
-  <h2>Contact</h2>
-  <p>For privacy questions or requests, contact:</p>
-  <ul>
-    <li><strong>Developer:</strong> Ugur Inanmaz</li>
-    <li><strong>Email:</strong> <a href="mailto:enformatiker@gmail.com">enformatiker@gmail.com</a></li>
-  </ul>
-
-  <h2>Changes to This Policy</h2>
-  <p>We may update this Privacy Policy from time to time. Updates will be posted with a revised "Last updated" date.</p>
+    apply(initialLanguage());
+  </script>
 </body>
 </html>
